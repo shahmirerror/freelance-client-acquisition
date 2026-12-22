@@ -4,6 +4,8 @@ A short field exercise by [Shahmir Sindhu](https://github.com/shahmirerror). Pic
 
 ## The 81-guest test
 
+[Try the interactive demo](https://freelance-client-acquisition.vercel.app/?src=github_readme) · [Get the free Whop audit kit](https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/?utm_source=github&utm_medium=readme&utm_campaign=81guests)
+
 Imagine a venue with two rooms. One seats 80 guests and the other seats 150. A couple expects 81. Can they work out which room fits before they send an enquiry?
 
 Try the [offline demo](room-picker.html) by downloading it and opening it in a browser. Enter 80, 81, 150 and 151. The last case needs a useful answer too. This venue is fictional. No booking data is sent.
