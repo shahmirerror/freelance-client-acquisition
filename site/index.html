@@ -1,33 +1,587 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The 81-guest test · A free exercise for freelance web developers</title>
-<meta name="description" content="Try a one-minute website audit. Turn a customer decision into a useful freelance pitch with a free checklist and prospect tracker.">
-<style>
-*{box-sizing:border-box}body{background:#f7f7f0;color:#102e39;margin:0;font:17px/1.55 system-ui}header,main,footer{max-width:1160px;margin:auto;padding:26px 5%}header,footer,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}header{border-bottom:1px solid #c7cec7}a{color:#095745;font-weight:650}b,small{font-size:12px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}main{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding-top:7vh;padding-bottom:7vh}h1,h2{font:normal clamp(44px,5.5vw,76px)/1.04 Georgia;letter-spacing:-.045em;margin:22px 0}h2{font-size:32px}section p{max-width:475px}aside{background:#102e39;color:white;padding:clamp(20px,3vw,38px);border-radius:20px;box-shadow:0 15px 40px #153a3912}aside small,em{color:#c8fb88;font-style:normal}button,input,.cta{border:none;border-radius:9px;font:bold 16px system-ui;padding:15px 18px;cursor:pointer}button{background:#284a56;color:white}button:hover{background:#42616c}input{min-width:0;width:100%;font-size:22px;color:#102e39;cursor:text}nav{flex-wrap:nowrap;margin:8px 0 20px}output{display:block;min-height:104px;border-block:1px solid #4b6269;padding:18px 0}aside p{font-size:15px;margin-bottom:0}.cta{background:#006651;color:white;display:inline-block;text-decoration:none;margin:10px 0}.cta:hover{background:#004534}footer{border-top:1px solid #c7cec7;font-size:14px}.fine{font-size:14px;color:#405b5e}@media(max-width:790px){main{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding-top:35px}aside{padding:24px}h1{font-size:46px}header{font-size:14px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Client Acquisition System · Extreme Virality</title>
+<meta name="description" content="Try the 81-guest challenge, score a prospect and download a free website audit kit for freelance web developers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+<style>*, *::before, *::after { box-sizing: border-box; }
 
-article{max-width:1160px;margin:auto;padding:0 5% 44px}
-.panel{padding:clamp(16px,3vw,36px);border-radius:18px;background:#e6eee4;margin-bottom:50px}
-.grid,.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid label{min-width:0;font-size:15px;font-weight:650}
-select,textarea,.grid input{display:block;width:100%;padding:12px;border:1px solid #aabbb2;border-radius:8px;background:white;color:inherit;font:16px system-ui;margin-top:6px}
-textarea{resize:vertical}.wide{grid-column:1/-1}
-#result{border-color:#aec4bb;min-height:0;margin:22px 0 14px}
-.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tiers section{border:1px solid #c7cec7;border-radius:14px;display:flex;flex-direction:column;padding:22px}
-.tiers section:first-child{background:white;border-color:#006651}
-.tiers a{margin-top:auto;align-self:start}.tiers p{font-size:16px;margin:0 0 24px}
-h3{margin:8px 0 12px;font:29px Georgia}
-@media(max-width:790px){.grid,.tiers{grid-template-columns:1fr}nav{gap:6px}nav button{padding:12px 9px}nav input{padding:10px 6px;font-size:17px}h1{font-size:clamp(36px,10vw,46px)}}
-</style>
-<header><b>Extreme Virality</b><a href="https://github.com/shahmirerror/freelance-client-acquisition">View the code ↗</a></header>
-<main><section><small>One-minute exercise for web developers</small><h1>Would you spot the 81st guest?</h1><p>A couple needs a wedding venue. One room seats 80 guests, the other 150. Can they tell which room fits before they email the venue?</p><p>Try 80, 81 and 151. Then ask the same question about a real customer decision on a website you’d like to improve.</p>
-<a class="cta" id="join" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/?utm_source=demo&amp;utm_medium=organic&amp;utm_campaign=81guests">Get the free audit kit on Whop →</a><div class="fine">10-minute checklist · CSV tracker · First-email example</div></section>
-<aside><small>Willow Room &nbsp; / &nbsp; Fictional venue</small><h2>Which room fits?</h2><label for="n">Guests attending</label><nav><input type="number" min="1" max="10000" required value="81" id="n"><button>80</button><button>81</button><button>151</button></nav>
-<output id="out" for="n" aria-live="polite"></output><p id="tip"></p></aside></main>
-<article>
-<div class="panel" id="score">
-<small>Try the Essentials worksheet</small>
-<h2>Is this finding worth a pitch?</h2>
-<p>Imagine a venue lists its room limits on page four of a brochure. You checked twice, you can build a comparison, and the venue lists a general business address. Try changing the contact route below.</p>
-<form id="sheet" autocomplete="off">
+:root {
+  --t-display: clamp(2.25rem, 1.2rem + 3.3vw, 4rem);
+  --t-h2: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
+  --t-h3: 1.1875rem;
+  --t-lede: 1.125rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.9688rem;
+  --t-meta: 0.8125rem;
+  --sec: clamp(44px, 2rem + 2vw, 60px);
+  --gutter: clamp(18px, 4vw, 40px);
+  --w-wide: 1120px;
+  --w-main: 1040px;
+  --w-read: 800px;
+  --r-control: 8px;
+  --r-panel: 12px;
+  --r-frame: 20px;
+  --ease-page: 180ms ease;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--field);
+  color: var(--pg-text);
+  font-family: var(--pg-font-page);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 14px; border-radius: var(--r-control);
+  background: var(--color-primary); color: var(--color-on-primary);
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.icon {
+  width: 18px; height: 18px; flex: none;
+  stroke: currentColor; fill: none; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Type */
+
+.display, .h2, .h3, .brand, .price__num, .trusted__list {
+  font-family: var(--pg-font-head);
+}
+
+.display {
+  font-size: var(--t-display);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.display em {
+  font-style: normal;
+  color: var(--color-accent-2);
+}
+
+.h2 {
+  font-size: var(--t-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: var(--t-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.lede {
+  font-size: var(--t-lede);
+  line-height: 1.6;
+  color: var(--pg-text-2);
+  max-width: 36em;
+}
+
+.body { color: var(--pg-text-2); font-size: var(--t-small); line-height: 1.6; }
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-meta);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.kicker::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* Layout */
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--w-wide)); margin-inline: auto; }
+.wrap--main { width: min(100% - 2 * var(--gutter), var(--w-main)); }
+.wrap--read { width: min(100% - 2 * var(--gutter), var(--w-read)); }
+
+.sec { padding-block: var(--sec); }
+
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.intro .lede { max-width: 34em; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  border-radius: var(--r-panel);
+  padding: 26px;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--pg-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease-page), border-color var(--ease-page), color var(--ease-page), transform var(--ease-page);
+}
+
+.btn .icon { width: 17px; height: 17px; }
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover { background: var(--color-primary); filter: brightness(0.92); }
+
+.btn--outline {
+  border-color: var(--line-strong);
+}
+
+.btn--outline:hover {
+  border-color: rgba(var(--color-primary-rgb), 0.7);
+  color: var(--color-primary);
+}
+
+.btn--sm { min-height: 42px; padding: 0 18px; font-size: 0.9375rem; }
+.btn--block { width: 100%; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Header */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--field-veil);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(100% - 2 * var(--gutter), var(--w-wide));
+  margin-inline: auto;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand__mark { display: inline-flex; color: var(--color-primary); }
+.brand__mark svg { width: 26px; height: 26px; }
+
+.nav { display: flex; gap: 30px; }
+
+.nav a {
+  padding: 8px 0;
+  font-size: 0.9375rem;
+  color: var(--pg-text-2);
+  text-decoration: none;
+  transition: color var(--ease-page);
+}
+
+.nav a:hover { color: var(--pg-text); }
+
+.header__end { display: flex; align-items: center; gap: 8px; }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--pg-text);
+  cursor: pointer;
+}
+
+.menu-toggle { display: none; }
+
+.menu {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  padding: 12px var(--gutter) 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 48px var(--pg-shadow);
+}
+
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 12px;
+}
+
+.menu__links { display: grid; margin-bottom: 20px; }
+
+.menu__links a {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+@media (max-width: 880px) {
+  .nav, .header__cta { display: none; }
+  .menu-toggle { display: inline-grid; }
+  .header__inner { min-height: 60px; }
+}
+
+/* Hero */
+
+.hero { text-align: center; }
+
+.hero__copy {
+  display: grid;
+  justify-items: center;
+}
+
+.hero__copy .display { max-width: 15em; margin-top: 18px; }
+.hero__copy .lede { max-width: 38em; margin-top: 18px; }
+.hero__copy .actions { justify-content: center; margin-top: 28px; }
+
+.hero__note {
+  margin-top: 16px;
+  font-size: var(--t-small);
+  color: var(--pg-text-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__copy > * { animation: rise 600ms cubic-bezier(.2, .7, .2, 1) both; }
+  .hero__copy > :nth-child(2) { animation-delay: 60ms; }
+  .hero__copy > :nth-child(3) { animation-delay: 120ms; }
+  .hero__copy > :nth-child(n+4) { animation-delay: 180ms; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.included {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.modules { display: grid; gap: 0; border-top: 1px solid var(--line); }
+
+.module {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.module__num {
+  font-family: var(--pg-font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.module .h3 { font-size: 1.0625rem; }
+.module .body { margin-top: 2px; }
+
+.extras { display: grid; gap: 16px; }
+
+.extras__img {
+  border-radius: var(--r-panel);
+  border: 1px solid var(--edge);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+}
+
+.ticks { display: grid; gap: 14px; margin-top: 14px; }
+
+.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: var(--t-small); color: var(--pg-text-2); }
+.ticks li strong { color: var(--pg-text); font-weight: 600; }
+.ticks .icon { width: 20px; height: 20px; color: var(--color-primary); margin-top: 2px; }
+
+/* Plans */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px 26px 26px;
+}
+
+.plan--featured {
+  background: var(--panel-raised);
+  border-color: rgba(var(--color-primary-rgb), 0.55);
+  box-shadow: 0 0 0 1px rgba(var(--color-primary-rgb), 0.25), 0 24px 60px rgba(var(--color-primary-rgb), 0.08);
+}
+
+.plan__tag {
+  position: absolute;
+  top: -12px;
+  left: 26px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--color-accent-2);
+  color: var(--color-on-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.plan__name { font-size: 1.25rem; }
+
+.price { display: flex; align-items: baseline; gap: 8px; }
+.price__num { font-size: 2.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.price__per { color: var(--pg-text-2); font-size: var(--t-small); }
+
+.plan__sub { color: var(--pg-text-3); font-size: 0.875rem; margin-top: -8px; min-height: 1.4em; }
+
+.plan .ticks { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); flex: 1; align-content: start; }
+.plan .btn { margin-top: 6px; }
+
+.plans__note {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--pg-text-3);
+}
+
+.plans-group { margin-top: var(--sec); }
+
+.plan--product { padding-top: 26px; }
+
+.plan__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+}
+
+/* FAQ */
+
+.faq { display: grid; gap: 10px; }
+
+.faq__item {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  border-radius: 10px;
+}
+
+.faq__item:has([aria-expanded="true"]) { border-color: rgba(var(--color-primary-rgb), 0.35); }
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 22px;
+  border: 0;
+  background: none;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq__sign { position: relative; flex: none; width: 16px; height: 16px; color: var(--color-primary); }
+
+.faq__sign::before, .faq__sign::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 7px;
+  width: 16px; height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--ease-page);
+}
+
+.faq__sign::after { transform: rotate(90deg); }
+.faq__q[aria-expanded="true"] .faq__sign::after { transform: rotate(0deg); }
+
+.faq__a { padding: 0 22px 20px; color: var(--pg-text-2); font-size: var(--t-small); max-width: 46em; }
+
+/* Closing banner */
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: var(--r-frame);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+}
+
+.closing__copy { display: grid; justify-items: start; gap: 16px; }
+.closing__copy .actions { margin-top: 8px; }
+
+.closing__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+@media (max-width: 960px) {
+  .reviews, .plans { grid-template-columns: 1fr; }
+  .plans { gap: 24px; max-width: 520px; margin-inline: auto; }
+  .included, .closing { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer__brand { grid-column: 1 / -1; }
+  .trusted__list { gap: 8px 22px; font-size: 1.0625rem; }
+  .hero__copy .actions .btn { flex: 1 1 100%; }
+  .vsl__intro { left: 16px; right: 16px; bottom: 14px; }
+  .vsl__intro p:last-child { display: none; }
+  .vsl__play { width: 64px; height: 64px; }
+  .vsl__play svg { width: 24px; height: 24px; }
+  .vsl__caption { position: static; padding: 12px 6px 4px; font-size: 1rem; min-height: 5.6em; }
+  .vsl__caption small { margin-bottom: 2px; }
+  .vsl__pause { right: 10px; bottom: 10px; width: 40px; height: 40px; }
+  .vsl__bars { top: 10px; left: 12px; right: 12px; }
+  .closing__copy .actions .btn { flex: 1 1 100%; }
+}
+
+:root{--field:#070b09;--field-veil:rgba(7,11,9,.9);--color-ground-rgb:7,11,9;--color-primary:#5fe0a0;--color-primary-rgb:95,224,160;--color-accent-2:#5fe0a0;--color-on-primary:#06200f;--panel:#0d1411;--panel-raised:#131c18;--well:#0a100d;--pg-text:#eef3f0;--pg-text-2:#a7b4ad;--pg-text-3:#98a79f;--line:#ffffff1a;--edge:#ffffff15;--edge-top:#ffffff20;--line-strong:#ffffff40;--focus:#fff;--pg-shadow:#0009;--pg-font-head:'Inter Tight',system-ui,sans-serif;--pg-font-page:var(--pg-font-head)}
+.hero{background:radial-gradient(ellipse at 50% 63%,#12422c50,transparent 70%)}
+.venue{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;text-align:left;margin:46px auto 0;max-width:994px;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid #5fe0a042;box-shadow:0 20px 60px #0004}
+.controls,.map{padding:clamp(20px,3vw,40px);min-width:0}
+.controls h2{margin:12px 0;font-size:clamp(26px,3vw,36px)}
+.controls nav{display:flex;gap:8px;margin:8px 0 18px}
+.controls button{padding:0 14px;min-height:44px}
+label,.fine,footer{font-size:15px;color:var(--pg-text-2)}
+input,select,textarea{display:block;min-width:0;width:100%;background:#080e0b;color:var(--pg-text);border:1px solid var(--line-strong);border-radius:8px;font:16px system-ui;padding:11px}
+.map{height:100%;display:grid;align-content:center;gap:16px;background:linear-gradient(#5fe0a00c 1px,transparent 1px),linear-gradient(90deg,#5fe0a00c 1px,transparent 1px),#09110d;background-size:22px 22px}
+.halls{display:grid;grid-template-columns:2fr 3fr;gap:15px;align-items:end}
+.room{color:#87978c;font-size:14px}
+.room svg{display:block;width:100%;margin:10px 0;border:1px solid currentColor;background:#0d1411}
+.fit1 .room,.fit2 .room:last-child,.module__num,.letter b,#result,.accent{color:var(--color-primary)}
+.fit1 svg,.fit2 .room:last-child svg{background:#123425}
+#tip{margin-top:12px}output{display:block}
+.letter{display:grid;gap:16px;background:linear-gradient(135deg,#172920,#0d1411)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid label{min-width:0}.grid :is(input,textarea,select){margin-top:5px}
+.wide{grid-column:1/-1}#result,.fine{margin:18px 0}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .faq__sign:after{transform:rotate(0)}
+.ticks li:before{content:'✓';color:var(--color-primary)}
+footer.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-block:32px}
+.closing{background:radial-gradient(circle at 90% 90%,#153e2a,transparent 65%),var(--panel)}
+.closing .btn{justify-self:center}
+@media(max-width:760px){.venue,.grid{grid-template-columns:1fr}.header__inner{gap:6px}.header .btn{flex-shrink:0}.brand{font-size:16px;gap:6px}.btn--sm{padding:0 12px;font-size:14px}.panel{padding:18px}.controls button{padding:0 8px}.btn{white-space:normal;line-height:1.3}.hero__copy .display{font-size:clamp(32px,8vw,46px)}.module{grid-template-columns:30px 1fr;gap:8px}.closing .btn{justify-self:start}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="header__inner"><a class="brand" href="#top"><span class="brand__mark"><svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 3h23l-4 5H1zm0 8h16l-4 5H1zm0 8h10l-4 5H1z"/></svg></span>Extreme Virality</a>
+<nav class="nav" aria-label="Sections"><a href="#watch">Demo</a><a href="#included">What’s inside</a><a href="#score">Prospect scorer</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn btn--primary btn--sm" id="start" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/">Start free ↗</a></div></header>
+<main id="main"><section class="sec hero" id="top"><div class="wrap"><div class="hero__copy"><span class="kicker">The Freelance Client Acquisition System</span>
+<h1 class="display">Turn a website problem into <em>a freelance pitch</em></h1>
+<p class="lede">Find one thing that makes booking difficult, show the business how you’d fix it and put a price on the work. Start with a free ten-minute website audit.</p>
+<div class="actions"><a class="btn btn--primary" id="join" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/?utm_source=demo&amp;utm_medium=organic&amp;utm_campaign=81guests">Get Essentials free →</a><a class="btn btn--outline" href="#watch">Try the 81-guest challenge</a></div>
+<p class="hero__note">Free checklist and prospect tracker · Paid toolkits from $27 once</p></div>
+<div id="watch"><div class="venue fit2" id="venue"><div class="controls"><span class="kicker">01 / Interactive demo</span><h2 class="h2">Would you spot the 81st guest?</h2>
+<p class="body">A couple wants to book a room. Try 80, 81 and 151 guests to see which options they have.</p><br>
+<label for="n">Guests attending</label><nav aria-label="Guest count"><input type="number" min="1" max="10000" required value="81" id="n"><button class="btn btn--outline">80</button><button class="btn btn--outline">81</button><button class="btn btn--outline">151</button></nav>
+<output id="out" for="n" aria-live="polite"></output></div><div class="map"><div class="kicker">Willow Room · Fictional venue</div><div class="halls"><div class="room"><strong>Garden Room</strong><svg aria-hidden="true" viewBox="0 0 80 160"><g transform="translate(20 20)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 60)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 100)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 140)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 20)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 60)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 100)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 140)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g></svg>80 seats</div><div class="room"><strong>Grand Hall</strong><svg aria-hidden="true" viewBox="0 0 120 200"><g transform="translate(20 20)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 60)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 100)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 140)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(20 180)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 20)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 60)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 100)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 140)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(60 180)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(100 20)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(100 60)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(100 100)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(100 140)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g><g transform="translate(100 180)"><circle r="10" fill="currentColor" opacity=".25"/><circle r="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.8 5"/></g></svg>150 seats</div></div><p class="body">Each table seats ten. Rooms that fit light up in green.</p></div></div></div><p class="body" id="tip"></p></div></section>
+<section class="sec" id="included"><div class="wrap"><div class="intro"><span class="kicker">What’s inside</span><h2 class="h2">From first observation to project quote</h2></div><div class="included"><ol class="modules"><li class="module"><span class="module__num">01</span><div><h3 class="h3">Find five prospects</h3><p class="body">Choose one service and follow the same customer task on five websites.</p></div></li><li class="module"><span class="module__num">02</span><div><h3 class="h3">Check the problem twice</h3><p class="body">Repeat the steps on another screen. Save the page and the detail you can show.</p></div></li><li class="module"><span class="module__num">03</span><div><h3 class="h3">Write a first email</h3><p class="body">Use one observation and ask a question the owner can answer in a sentence.</p></div></li><li class="module"><span class="module__num">04</span><div><h3 class="h3">Build a small demo</h3><p class="body">Show one change in action. With Outreach, choose from 15 prompts to get started.</p></div></li><li class="module"><span class="module__num">05</span><div><h3 class="h3">Scope and price the work</h3><p class="body">Use Complete to estimate the hours, calculate a deposit and write a proposal.</p></div></li></ol><aside class="panel letter"><span class="kicker">Example first email · Fictional venue</span><h3 class="h3">Room capacity at Willow Room</h3><p>Hi Maya,</p><p>I found the room limits on page four of your wedding brochure. A couple with 81 guests would need the Grand Hall, but they have to open the PDF to find that out.</p><p>Would a quick sketch of a guest-count picker beside the tour button be useful?</p><p>Shahmir</p><a class="body" href="https://github.com/shahmirerror/freelance-client-acquisition#readme">Read five examples on GitHub ↗</a></aside></div></div></section>
+<section class="sec" id="score"><div class="wrap wrap--read"><div class="intro"><span class="kicker">Essentials worksheet</span><h2 class="h2">Is this finding worth a pitch?</h2><p class="lede">Try the venue example below. Change the contact route to see when to skip outreach, or score your own prospect.</p></div><div class="panel"><form id="sheet" autocomplete="off">
 <div class="grid" id="ratings"></div>
 <output id="result" aria-live="polite"></output>
 <details><summary style="cursor:pointer;font-weight:650">Score your own prospect and save a CSV</summary>
@@ -37,29 +591,23 @@ h3{margin:8px 0 12px;font:29px Georgia}
 <label>Page you checked<input id="page" type="url" pattern="https?://.+" required placeholder="https://example.com/booking"></label>
 <label class="wide">What was the customer trying to do?<input id="task" required maxlength="200" placeholder="Choose a room for 81 guests"></label>
 <label class="wide">What did you verify?<textarea id="note" required maxlength="800" rows="3" placeholder="Record the steps you tried and what appeared on screen."></textarea></label>
-<button type="submit">Download one row (.csv)</button><button type="reset">Reset to example</button>
-</div></details></form>
-</div>
-<small>Freelance Client Acquisition System</small>
-<h2>What do you need next?</h2>
-<div class="tiers">
-<section><small>Free</small><h3>Essentials</h3><p>Find your first five prospects. Get the ten-minute mobile checklist, scoring guide, CSV tracker and a worked first email.</p><a class="cta" id="free" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/">Get Essentials free →</a></section>
-<section><small>$27 once</small><h3>Outreach</h3><p>Already have a finding? Get Essentials plus 30 first emails, 20 follow-ups, 15 demo prompts and a five-day outreach plan.</p><a id="outreach" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-outreach/">View Outreach →</a></section>
-<section><small>$57 once</small><h3>Complete</h3><p>Ready to quote a project? Get Outreach plus two interactive demos, a pricing calculator, two proposals and 100 US venue sites to research.</p><a id="complete" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-complete/">View Complete →</a></section>
-</div></article>
-<footer><span>Created by Shahmir Sindhu</span><a href="https://github.com/shahmirerror/freelance-client-acquisition/blob/main/README.md">Read the five sample emails ↗</a></footer>
-<script>
+<button class="btn btn--primary" type="submit">Download one row (.csv)</button><button class="btn btn--outline" type="reset">Reset to example</button>
+</div></details></form></div></div></section>
+<section class="sec" id="plans"><div class="wrap"><div class="intro"><span class="kicker">Pricing</span><h2 class="h2">Choose your toolkit</h2><p class="lede">Start free. Each paid toolkit includes everything in the previous one.</p></div><div class="plans"><article class="panel plan plan--featured"><span class="plan__tag">Start here</span><h3 class="h3 plan__name">Essentials</h3><div class="price"><span class="price__num">Free</span><span class="price__per"></span></div><p class="plan__sub">For your first website audit</p><ul class="ticks"><li>Ten-minute mobile audit</li><li>Prospect scoring guide</li><li>CSV pipeline tracker</li><li>Worked first email</li></ul><a class="btn btn--primary" id="free" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/">Get Essentials →</a></article><article class="panel plan"><h3 class="h3 plan__name">Outreach</h3><div class="price"><span class="price__num">$27</span><span class="price__per">one time</span></div><p class="plan__sub">For writing and following up</p><ul class="ticks"><li>Everything in Essentials</li><li>30 editable first emails</li><li>20 follow-up templates</li><li>15 coding prompts for demos</li><li>Five-day outreach plan</li></ul><a class="btn btn--outline" id="outreach" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-outreach/">Get Outreach →</a></article><article class="panel plan"><h3 class="h3 plan__name">Complete</h3><div class="price"><span class="price__num">$57</span><span class="price__per">one time</span></div><p class="plan__sub">For quoting a project</p><ul class="ticks"><li>Everything in Outreach</li><li>100 US venue websites to research</li><li>Two interactive demos</li><li>Pricing and deposit calculator</li><li>Discovery guide and two proposals</li></ul><a class="btn btn--outline" id="complete" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-complete/">Get Complete →</a></article></div><p class="plans__note">Prices in USD. Download your toolkit from Content on Whop. No subscription.</p></div></section>
+<section class="sec" id="faq"><div class="wrap wrap--read"><div class="intro"><span class="kicker">FAQ</span><h2 class="h2">Questions before you start</h2></div><div class="faq"><details class="faq__item"><summary class="faq__q">Can I start without coding?<span class="faq__sign" aria-hidden="true"></span></summary><p class="faq__a">Yes. The audit, scorer and first email only need a browser and a spreadsheet. Building a custom demo from a prompt takes development skills.</p></details><details class="faq__item"><summary class="faq__q">Where do I find my files?<span class="faq__sign" aria-hidden="true"></span></summary><p class="faq__a">Open the product on Whop, choose Content and download the ZIP. Extract the files before opening them.</p></details><details class="faq__item"><summary class="faq__q">Do I need to purchase all three?<span class="faq__sign" aria-hidden="true"></span></summary><p class="faq__a">No. Complete includes Outreach and Essentials. Outreach includes Essentials. Choose the highest tier you need.</p></details><details class="faq__item"><summary class="faq__q">Are the venue websites confirmed leads?<span class="faq__sign" aria-hidden="true"></span></summary><p class="faq__a">No. They are research starting points. Check each website yourself and respect any contact restrictions.</p></details><details class="faq__item"><summary class="faq__q">Where do my worksheet notes go?<span class="faq__sign" aria-hidden="true"></span></summary><p class="faq__a">The scorer runs in your browser. Download your row before leaving the page to keep your work.</p></details></div></div></section><section class="sec"><div class="wrap"><div class="closing"><div class="closing__copy"><h2 class="h2">Audit your first website today</h2><p class="lede">Pick one business and follow the steps a customer takes to book. Save your first finding in the free tracker.</p></div><a class="btn btn--primary" id="finish" href="https://whop.com/extreme-virality/the-freelance-client-acquisition-system-essentials/">Get Essentials free →</a></div></div></section></main>
+<footer class="wrap"><span>Extreme Virality · Created by Shahmir Sindhu</span><a href="https://github.com/shahmirerror/freelance-client-acquisition">View the code on GitHub ↗</a></footer><script>
 const el=id=>document.getElementById(id),n=el('n');
 function run(){const x=n.valueAsNumber,k=!n.checkValidity()?0:x<=80?1:x<=150?2:3;
+el('venue').className='venue fit'+k;
 el('out').textContent=['Enter a whole number between 1 and 10,000.','Both rooms fit. Garden Room seats 80 and Grand Hall seats 150.','Only Grand Hall fits. It seats 150 guests.','Neither room fits. Ask the venue about a different layout.'][k];
 el('tip').textContent=['Try the three example buttons.','Ask what changes when one more person joins.','A pitch to try — “Would it help if your site suggested a room as soon as someone entered their guest count?”','A useful next step beats an empty search result. Where else might a customer get stuck?'][k]}
 n.oninput=run;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{n.value=b.textContent;run()});run();
 let src=new URLSearchParams(location.search).get('src');if(src&&/^[a-z0-9_-]{1,40}$/.test(src)){let u=new URL(el('join').href);u.searchParams.set('utm_source',src);el('join').href=u}
 
-for(const id of ['free','outreach','complete']){
+for(const id of ['free','outreach','complete','start','finish']){
   const dest=new URL(el(id).href);
   dest.search=new URL(el('join').href).search;
-  dest.searchParams.set('utm_content','comparison_'+id);
+  dest.searchParams.set('utm_content','placement_'+id);
   el(id).href=dest.href;
 }
 const criteria=[
@@ -103,4 +651,4 @@ el('sheet').onsubmit=e=>{
   a.href=URL.createObjectURL(new Blob(['\uFEFF'+heading+'\r\n'+row.map(quote).join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}));
   a.download='prospect-'+date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
-</script></html>
+</script></body></html>
